@@ -8,392 +8,78 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
   :root {
-    --bg: #f5f4f0;
-    --surface: #ffffff;
-    --border: #e0ddd6;
-    --border2: #c8c5bc;
-    --text: #1a1917;
-    --text2: #6b6860;
-    --text3: #9b9890;
-    --accent: #1a5fa8;
-    --accent-bg: #e8f0fb;
-    --accent-border: #b3cff0;
-    --success: #1a7a3f;
-    --success-bg: #e8f7ed;
-    --success-border: #a3d9b8;
-    --danger: #b91c1c;
-    --danger-bg: #fef2f2;
-    --danger-border: #fca5a5;
-    --warning: #92400e;
-    --warning-bg: #fffbeb;
-    --warning-border: #fcd34d;
-    --radius: 10px;
-    --radius-sm: 6px;
+    --bg: #f5f4f0; --surface: #ffffff; --border: #e0ddd6; --border2: #c8c5bc;
+    --text: #1a1917; --text2: #6b6860; --text3: #9b9890;
+    --accent: #1a5fa8; --accent-bg: #e8f0fb; --accent-border: #b3cff0;
+    --success: #1a7a3f; --success-bg: #e8f7ed; --success-border: #a3d9b8;
+    --danger: #b91c1c; --danger-bg: #fef2f2; --danger-border: #fca5a5;
+    --warning: #92400e; --warning-bg: #fffbeb; --warning-border: #fcd34d;
+    --radius: 10px; --radius-sm: 6px;
   }
-
-  body {
-    font-family: 'Georgia', 'Times New Roman', serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    padding: 0;
-  }
-
-  header {
-    background: var(--text);
-    color: #fff;
-    padding: 1.25rem 2rem;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
-
-  header .logo {
-    width: 38px; height: 38px;
-    background: var(--accent);
-    border-radius: 8px;
-    display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0;
-  }
-
-  header h1 {
-    font-size: 17px;
-    font-weight: normal;
-    letter-spacing: 0.01em;
-  }
-
-  header p {
-    font-size: 12px;
-    color: #aaa;
-    font-family: 'Courier New', monospace;
-    margin-top: 2px;
-  }
-
-  .container {
-    max-width: 860px;
-    margin: 0 auto;
-    padding: 2rem 1.5rem;
-  }
-
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 1.5rem;
-    margin-bottom: 1rem;
-  }
-
-  .card-title {
-    font-size: 11px;
-    font-weight: normal;
-    font-family: 'Courier New', monospace;
-    color: var(--text2);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin-bottom: 1rem;
-    padding-bottom: 0.75rem;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .key-row {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-  }
-
-  .key-row input {
-    flex: 1;
-    padding: 9px 12px;
-    font-size: 13px;
-    font-family: 'Courier New', monospace;
-    border: 1px solid var(--border2);
-    border-radius: var(--radius-sm);
-    background: var(--bg);
-    color: var(--text);
-    outline: none;
-  }
-
+  body { font-family: 'Georgia', serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+  header { background: var(--text); color: #fff; padding: 1.25rem 2rem; display: flex; align-items: center; gap: 14px; }
+  header .logo { width: 38px; height: 38px; background: var(--accent); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  header h1 { font-size: 17px; font-weight: normal; letter-spacing: 0.01em; }
+  header p { font-size: 12px; color: #aaa; font-family: 'Courier New', monospace; margin-top: 2px; }
+  .container { max-width: 860px; margin: 0 auto; padding: 2rem 1.5rem; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; margin-bottom: 1rem; }
+  .card-title { font-size: 11px; font-family: 'Courier New', monospace; color: var(--text2); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); }
+  .key-row { display: flex; gap: 8px; align-items: center; }
+  .key-row input { flex: 1; padding: 9px 12px; font-size: 13px; font-family: 'Courier New', monospace; border: 1px solid var(--border2); border-radius: var(--radius-sm); background: var(--bg); color: var(--text); outline: none; }
   .key-row input:focus { border-color: var(--accent); }
-
-  .key-row button {
-    padding: 9px 16px;
-    font-size: 12px;
-    font-family: 'Courier New', monospace;
-    border: 1px solid var(--border2);
-    border-radius: var(--radius-sm);
-    background: var(--surface);
-    color: var(--text2);
-    cursor: pointer;
-    white-space: nowrap;
-  }
-
+  .key-row button { padding: 9px 16px; font-size: 12px; font-family: 'Courier New', monospace; border: 1px solid var(--border2); border-radius: var(--radius-sm); background: var(--surface); color: var(--text2); cursor: pointer; white-space: nowrap; }
   .key-row button:hover { background: var(--bg); }
-
-  .key-status {
-    margin-top: 8px;
-    font-size: 12px;
-    font-family: 'Courier New', monospace;
-  }
-
-  .key-status.ok { color: var(--success); }
-  .key-status.err { color: var(--danger); }
-
-  .grid-2 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-bottom: 12px;
-  }
-
-  @media (max-width: 600px) { .grid-2 { grid-template-columns: 1fr; } }
-
-  .upload-box {
-    border: 1px dashed var(--border2);
-    border-radius: var(--radius-sm);
-    padding: 1rem;
-    text-align: center;
-    cursor: pointer;
-    transition: border-color 0.15s;
-    position: relative;
-  }
-
+  .key-status { margin-top: 8px; font-size: 12px; font-family: 'Courier New', monospace; }
+  .key-status.ok { color: var(--success); } .key-status.err { color: var(--danger); }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+  @media (max-width:600px) { .grid-2 { grid-template-columns: 1fr; } }
+  .upload-box { border: 1px dashed var(--border2); border-radius: var(--radius-sm); padding: 1rem; text-align: center; cursor: pointer; position: relative; }
   .upload-box:hover { border-color: var(--accent); }
   .upload-box.has-file { border-color: var(--success); border-style: solid; background: var(--success-bg); }
-
-  .upload-box input[type=file] {
-    position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;
-  }
-
-  .upload-box .icon {
-    font-size: 24px; margin-bottom: 6px;
-  }
-
+  .upload-box input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+  .upload-box .icon { font-size: 24px; margin-bottom: 6px; }
   .upload-box p { font-size: 12px; color: var(--text2); }
   .upload-box .filename { font-size: 12px; color: var(--success); font-family: 'Courier New', monospace; margin-top: 4px; font-weight: bold; }
-
-  label.field-label {
-    display: block;
-    font-size: 11px;
-    font-family: 'Courier New', monospace;
-    color: var(--text2);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    margin-bottom: 5px;
-  }
-
-  input[type=text] {
-    width: 100%;
-    padding: 9px 12px;
-    font-size: 13px;
-    border: 1px solid var(--border2);
-    border-radius: var(--radius-sm);
-    background: var(--bg);
-    color: var(--text);
-    outline: none;
-    font-family: 'Courier New', monospace;
-  }
-
+  label.field-label { display: block; font-size: 11px; font-family: 'Courier New', monospace; color: var(--text2); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 5px; }
+  input[type=text] { width: 100%; padding: 9px 12px; font-size: 13px; border: 1px solid var(--border2); border-radius: var(--radius-sm); background: var(--bg); color: var(--text); outline: none; font-family: 'Courier New', monospace; }
   input[type=text]:focus { border-color: var(--accent); }
-
-  .btn-primary {
-    width: 100%;
-    padding: 13px;
-    font-size: 14px;
-    font-family: 'Georgia', serif;
-    background: var(--text);
-    color: #fff;
-    border: none;
-    border-radius: var(--radius-sm);
-    cursor: pointer;
-    letter-spacing: 0.02em;
-    transition: opacity 0.15s;
-  }
-
-  .btn-primary:hover { opacity: 0.85; }
-  .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
-
-  .progress-wrap {
-    margin-top: 1rem;
-    display: none;
-  }
-
-  .progress-track {
-    height: 3px;
-    background: var(--border);
-    border-radius: 3px;
-    overflow: hidden;
-  }
-
-  .progress-bar {
-    height: 100%;
-    background: var(--accent);
-    width: 0%;
-    transition: width 0.3s;
-  }
-
-  .progress-text {
-    font-size: 11px;
-    font-family: 'Courier New', monospace;
-    color: var(--text2);
-    margin-top: 6px;
-  }
-
-  .stats-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 8px;
-    margin-bottom: 1rem;
-  }
-
-  .stat-box {
-    border-radius: var(--radius-sm);
-    padding: 0.85rem;
-    text-align: center;
-  }
-
+  .info-box { background: var(--accent-bg); border: 1px solid var(--accent-border); border-radius: var(--radius-sm); padding: 10px 14px; font-size: 12px; font-family: 'Courier New', monospace; color: var(--accent); margin-bottom: 12px; }
+  .btn-primary { width: 100%; padding: 13px; font-size: 14px; font-family: 'Georgia', serif; background: var(--text); color: #fff; border: none; border-radius: var(--radius-sm); cursor: pointer; transition: opacity 0.15s; }
+  .btn-primary:hover { opacity: 0.85; } .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+  .progress-wrap { margin-top: 1rem; display: none; }
+  .progress-track { height: 3px; background: var(--border); border-radius: 3px; overflow: hidden; }
+  .progress-bar { height: 100%; background: var(--accent); width: 0%; transition: width 0.3s; }
+  .progress-text { font-size: 11px; font-family: 'Courier New', monospace; color: var(--text2); margin-top: 6px; }
+  .stats-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 1rem; }
+  .stat-box { border-radius: var(--radius-sm); padding: 0.85rem; text-align: center; }
   .stat-box .num { font-size: 28px; font-weight: normal; }
   .stat-box .lbl { font-size: 10px; font-family: 'Courier New', monospace; text-transform: uppercase; letter-spacing: 0.06em; margin-top: 2px; }
-
   .stat-box.ok { background: var(--success-bg); color: var(--success); border: 1px solid var(--success-border); }
   .stat-box.err { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-border); }
   .stat-box.warn { background: var(--warning-bg); color: var(--warning); border: 1px solid var(--warning-border); }
-
-  .filter-row {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 1rem;
-    flex-wrap: wrap;
-    align-items: center;
-  }
-
-  .filter-btn {
-    padding: 5px 14px;
-    font-size: 12px;
-    font-family: 'Courier New', monospace;
-    border: 1px solid var(--border2);
-    border-radius: 20px;
-    background: var(--surface);
-    color: var(--text2);
-    cursor: pointer;
-  }
-
+  .filter-row { display: flex; gap: 8px; margin-bottom: 1rem; flex-wrap: wrap; align-items: center; }
+  .filter-btn { padding: 5px 14px; font-size: 12px; font-family: 'Courier New', monospace; border: 1px solid var(--border2); border-radius: 20px; background: var(--surface); color: var(--text2); cursor: pointer; }
   .filter-btn.active { background: var(--text); color: #fff; border-color: var(--text); }
-
-  .export-btn {
-    margin-left: auto;
-    padding: 5px 14px;
-    font-size: 12px;
-    font-family: 'Courier New', monospace;
-    border: 1px solid var(--accent-border);
-    border-radius: 20px;
-    background: var(--accent-bg);
-    color: var(--accent);
-    cursor: pointer;
-  }
-
-  .acta-item {
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 0.85rem 1rem;
-    margin-bottom: 8px;
-    transition: border-color 0.15s;
-  }
-
+  .export-btn { margin-left: auto; padding: 5px 14px; font-size: 12px; font-family: 'Courier New', monospace; border: 1px solid var(--accent-border); border-radius: 20px; background: var(--accent-bg); color: var(--accent); cursor: pointer; }
+  .acta-item { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.85rem 1rem; margin-bottom: 8px; }
   .acta-item.conforme { border-left: 3px solid var(--success); }
   .acta-item.observado { border-left: 3px solid var(--danger); }
   .acta-item.error-lectura { border-left: 3px solid var(--warning); }
-
-  .acta-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 8px;
-  }
-
-  .acta-cod {
-    font-size: 13px;
-    font-family: 'Courier New', monospace;
-    font-weight: bold;
-    color: var(--text);
-  }
-
-  .acta-nombre {
-    font-size: 12px;
-    color: var(--text2);
-    margin-top: 2px;
-  }
-
-  .badge {
-    font-size: 10px;
-    font-family: 'Courier New', monospace;
-    padding: 3px 9px;
-    border-radius: 20px;
-    white-space: nowrap;
-    font-weight: bold;
-    letter-spacing: 0.04em;
-  }
-
+  .acta-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .acta-cod { font-size: 13px; font-family: 'Courier New', monospace; font-weight: bold; }
+  .acta-nombre { font-size: 12px; color: var(--text2); margin-top: 2px; }
+  .badge { font-size: 10px; font-family: 'Courier New', monospace; padding: 3px 9px; border-radius: 20px; white-space: nowrap; font-weight: bold; letter-spacing: 0.04em; }
   .badge.ok { background: var(--success-bg); color: var(--success); border: 1px solid var(--success-border); }
   .badge.err { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-border); }
   .badge.warn { background: var(--warning-bg); color: var(--warning); border: 1px solid var(--warning-border); }
-
-  .obs-list {
-    margin-top: 6px;
-    padding-left: 14px;
-  }
-
-  .obs-list li {
-    font-size: 12px;
-    color: var(--danger);
-    font-family: 'Courier New', monospace;
-    margin-top: 2px;
-  }
-
-  .acta-meta {
-    font-size: 11px;
-    color: var(--text3);
-    font-family: 'Courier New', monospace;
-    margin-top: 5px;
-  }
-
-  .checks {
-    display: flex;
-    gap: 10px;
-    margin-top: 5px;
-    flex-wrap: wrap;
-  }
-
-  .check-item {
-    font-size: 11px;
-    font-family: 'Courier New', monospace;
-    display: flex;
-    align-items: center;
-    gap: 3px;
-  }
-
-  .check-item.pass { color: var(--success); }
-  .check-item.fail { color: var(--danger); }
-
-  .alert {
-    padding: 10px 14px;
-    border-radius: var(--radius-sm);
-    font-size: 12px;
-    font-family: 'Courier New', monospace;
-    margin-bottom: 12px;
-  }
-
-  .alert.info { background: var(--accent-bg); color: var(--accent); border: 1px solid var(--accent-border); }
-  .alert.danger { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-border); }
-
-  footer {
-    text-align: center;
-    padding: 2rem;
-    font-size: 11px;
-    font-family: 'Courier New', monospace;
-    color: var(--text3);
-  }
+  .obs-list { margin-top: 6px; padding-left: 14px; }
+  .obs-list li { font-size: 12px; color: var(--danger); font-family: 'Courier New', monospace; margin-top: 2px; }
+  .acta-meta { font-size: 11px; color: var(--text3); font-family: 'Courier New', monospace; margin-top: 5px; }
+  .checks { display: flex; gap: 10px; margin-top: 5px; flex-wrap: wrap; }
+  .check-item { font-size: 11px; font-family: 'Courier New', monospace; display: flex; align-items: center; gap: 3px; }
+  .check-item.pass { color: var(--success); } .check-item.fail { color: var(--danger); }
+  footer { text-align: center; padding: 2rem; font-size: 11px; font-family: 'Courier New', monospace; color: var(--text3); }
 </style>
 </head>
 <body>
@@ -406,36 +92,31 @@
   </div>
   <div>
     <h1>Validador de Actas — Programa de Alimentación Escolar</h1>
-    <p>Validación automática con IA · Conformidad CAE · v1.0</p>
+    <p>Texto PDF para datos impresos + IA para manuscritos · v2.0</p>
   </div>
 </header>
 
 <div class="container">
 
-  <!-- API KEY -->
   <div class="card">
-    <div class="card-title">01 — Configuración API</div>
+    <div class="card-title">01 — API Anthropic</div>
     <div class="key-row">
       <input type="password" id="apiKey" placeholder="sk-ant-api03-..." autocomplete="off">
-      <button onclick="guardarKey()">Guardar key</button>
+      <button onclick="guardarKey()">Guardar</button>
       <button onclick="limpiarKey()">Limpiar</button>
     </div>
     <div class="key-status" id="keyStatus"></div>
-    <p style="margin-top:8px;font-size:11px;color:var(--text3);font-family:'Courier New',monospace;">
-      Tu key se guarda solo en este navegador (localStorage) y nunca se envía a ningún servidor propio. Obtén tu key en console.anthropic.com
-    </p>
+    <p style="margin-top:8px;font-size:11px;color:var(--text3);font-family:'Courier New',monospace;">Se guarda en este navegador. Obtén tu key en console.anthropic.com</p>
   </div>
 
-  <!-- ARCHIVOS -->
   <div class="card">
-    <div class="card-title">02 — Archivos de entrada</div>
+    <div class="card-title">02 — Archivos</div>
     <div class="grid-2">
       <div>
         <label class="field-label">Actas PDF</label>
         <div class="upload-box" id="boxPdf">
           <input type="file" id="pdfInput" accept=".pdf" onchange="onPdfChange(this)">
-          <div class="icon">📄</div>
-          <p>Haz clic o arrastra el PDF</p>
+          <div class="icon">📄</div><p>Haz clic o arrastra el PDF</p>
           <div class="filename" id="pdfName"></div>
         </div>
       </div>
@@ -443,280 +124,213 @@
         <label class="field-label">Lista CAE (Excel)</label>
         <div class="upload-box" id="boxXlsx">
           <input type="file" id="xlsxInput" accept=".xlsx" onchange="onXlsxChange(this)">
-          <div class="icon">📊</div>
-          <p>Haz clic o arrastra el Excel</p>
+          <div class="icon">📊</div><p>Haz clic o arrastra el Excel</p>
           <div class="filename" id="xlsxName"></div>
         </div>
       </div>
     </div>
+    <div class="info-box" id="infoCAE">Sube el Excel CAE para ver cuántos registros contiene.</div>
     <div>
-      <label class="field-label">Páginas a validar (ej: 1-10 o 1,3,5 — vacío = todas)</label>
-      <input type="text" id="pagesInput" placeholder="Dejar vacío para procesar todas las páginas">
+      <label class="field-label">Páginas a validar (ej: 1-10 o 1,3,5 — vacío = detecta COPIA CAE automáticamente)</label>
+      <input type="text" id="pagesInput" placeholder="Vacío = detecta automáticamente las páginas COPIA CAE">
     </div>
   </div>
 
-  <!-- BOTÓN -->
   <div class="card">
-    <div class="card-title">03 — Ejecutar validación</div>
-    <div class="alert info" id="alertaInfo">
-      Sube el PDF y el Excel CAE, ingresa tu API key y presiona Validar.
-    </div>
-    <button class="btn-primary" id="btnValidar" onclick="iniciarValidacion()">
-      Validar actas
-    </button>
+    <div class="card-title">03 — Validar</div>
+    <button class="btn-primary" id="btnValidar" onclick="iniciarValidacion()">Validar actas</button>
     <div class="progress-wrap" id="progressWrap">
-      <div class="progress-track">
-        <div class="progress-bar" id="progressBar"></div>
-      </div>
+      <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
       <div class="progress-text" id="progressText"></div>
     </div>
   </div>
 
-  <!-- RESULTADOS -->
   <div id="resultadosSection" style="display:none;">
     <div class="card">
       <div class="card-title">04 — Resultados</div>
-
       <div class="stats-row">
-        <div class="stat-box ok">
-          <div class="num" id="numConformes">0</div>
-          <div class="lbl">Conformes</div>
-        </div>
-        <div class="stat-box err">
-          <div class="num" id="numObservados">0</div>
-          <div class="lbl">Observados</div>
-        </div>
-        <div class="stat-box warn">
-          <div class="num" id="numErrores">0</div>
-          <div class="lbl">Error lectura</div>
-        </div>
+        <div class="stat-box ok"><div class="num" id="numConformes">0</div><div class="lbl">Conformes</div></div>
+        <div class="stat-box err"><div class="num" id="numObservados">0</div><div class="lbl">Observados</div></div>
+        <div class="stat-box warn"><div class="num" id="numErrores">0</div><div class="lbl">Error lectura</div></div>
       </div>
-
       <div class="filter-row">
-        <button class="filter-btn active" onclick="filtrar('todos', this)">Todos</button>
-        <button class="filter-btn" onclick="filtrar('CONFORME', this)">Conformes</button>
-        <button class="filter-btn" onclick="filtrar('OBSERVADO', this)">Observados</button>
-        <button class="filter-btn" onclick="filtrar('ERROR', this)">Errores</button>
+        <button class="filter-btn active" onclick="filtrar('todos',this)">Todos</button>
+        <button class="filter-btn" onclick="filtrar('CONFORME',this)">Conformes</button>
+        <button class="filter-btn" onclick="filtrar('OBSERVADO',this)">Observados</button>
+        <button class="filter-btn" onclick="filtrar('ERROR',this)">Errores</button>
         <button class="export-btn" onclick="exportarCSV()">Exportar CSV ↓</button>
       </div>
-
       <div id="listaResultados"></div>
     </div>
   </div>
-
 </div>
 
-<footer>
-  Validador de Actas PAE · Uso interno · Los datos se procesan localmente y vía API de Anthropic · No almacena información
-</footer>
+<footer>Validador de Actas PAE · v2.0 · Los datos se procesan en tu navegador y vía API Anthropic · No almacena información</footer>
 
 <script>
 pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+let listaCAE = [], resultadosGlobal = [];
 
-let listaCAE = [];
-let resultadosGlobal = [];
-
-// API KEY
 function guardarKey() {
   const key = document.getElementById('apiKey').value.trim();
-  if (!key.startsWith('sk-ant-')) {
-    mostrarKeyStatus('Key inválida — debe comenzar con sk-ant-', false);
-    return;
-  }
+  if (!key.startsWith('sk-ant-')) { mostrarKeyStatus('Key inválida — debe comenzar con sk-ant-', false); return; }
   localStorage.setItem('pae_api_key', key);
   mostrarKeyStatus('✓ Key guardada en este navegador', true);
 }
-
-function limpiarKey() {
-  localStorage.removeItem('pae_api_key');
-  document.getElementById('apiKey').value = '';
-  mostrarKeyStatus('Key eliminada', false);
-}
-
-function mostrarKeyStatus(msg, ok) {
-  const el = document.getElementById('keyStatus');
-  el.textContent = msg;
-  el.className = 'key-status ' + (ok ? 'ok' : 'err');
-}
-
-function getKey() {
-  return localStorage.getItem('pae_api_key') || document.getElementById('apiKey').value.trim();
-}
+function limpiarKey() { localStorage.removeItem('pae_api_key'); document.getElementById('apiKey').value = ''; mostrarKeyStatus('Key eliminada', false); }
+function mostrarKeyStatus(msg, ok) { const el = document.getElementById('keyStatus'); el.textContent = msg; el.className = 'key-status ' + (ok ? 'ok' : 'err'); }
+function getKey() { return localStorage.getItem('pae_api_key') || document.getElementById('apiKey').value.trim(); }
 
 window.onload = () => {
   const saved = localStorage.getItem('pae_api_key');
-  if (saved) {
-    document.getElementById('apiKey').value = saved;
-    mostrarKeyStatus('✓ Key cargada desde este navegador', true);
-  }
+  if (saved) { document.getElementById('apiKey').value = saved; mostrarKeyStatus('✓ Key cargada', true); }
 };
 
-// UPLOADS
 function onPdfChange(input) {
-  if (input.files[0]) {
-    document.getElementById('pdfName').textContent = input.files[0].name;
-    document.getElementById('boxPdf').classList.add('has-file');
-  }
+  if (input.files[0]) { document.getElementById('pdfName').textContent = input.files[0].name; document.getElementById('boxPdf').classList.add('has-file'); }
 }
-
 function onXlsxChange(input) {
-  if (input.files[0]) {
-    document.getElementById('xlsxName').textContent = input.files[0].name;
-    document.getElementById('boxXlsx').classList.add('has-file');
-    cargarCAE(input.files[0]);
-  }
+  if (input.files[0]) { document.getElementById('xlsxName').textContent = input.files[0].name; document.getElementById('boxXlsx').classList.add('has-file'); cargarCAE(input.files[0]); }
 }
 
 async function cargarCAE(file) {
-  return new Promise((resolve) => {
+  return new Promise(resolve => {
     const reader = new FileReader();
-    reader.onload = (e) => {
+    reader.onload = e => {
       const wb = XLSX.read(e.target.result, { type: 'array' });
       const ws = wb.Sheets[wb.SheetNames[0]];
       const data = XLSX.utils.sheet_to_json(ws, { header: 1 });
-      const headers = data[0];
-      const idxMod = headers.indexOf('Cod Modular');
-      const idxDni = headers.indexOf('Dni');
-      const idxNom = headers.indexOf('Nombres Encargado');
-      const idxEst = headers.indexOf('Estado');
+      const h = data[0];
+      const iMod = h.indexOf('Cod Modular'), iDni = h.indexOf('Dni'), iNom = h.indexOf('Nombres Encargado'), iEst = h.indexOf('Estado');
       listaCAE = [];
       for (let i = 1; i < data.length; i++) {
         const r = data[i];
-        if (!r[idxMod]) continue;
-        listaCAE.push({
-          codModular: String(r[idxMod] || '').trim(),
-          dni: String(r[idxDni] || '').trim(),
-          nombre: String(r[idxNom] || '').trim().toUpperCase(),
-          estado: String(r[idxEst] || '').trim().toUpperCase()
-        });
+        if (!r[iMod]) continue;
+        listaCAE.push({ codModular: normCod(r[iMod]), dni: String(r[iDni]||'').trim(), nombre: String(r[iNom]||'').trim().toUpperCase(), estado: String(r[iEst]||'').trim().toUpperCase() });
       }
-      document.getElementById('alertaInfo').textContent = `✓ Lista CAE cargada: ${listaCAE.length} registros`;
+      document.getElementById('infoCAE').textContent = `✓ Lista CAE cargada: ${listaCAE.length} registros`;
       resolve(listaCAE);
     };
     reader.readAsArrayBuffer(file);
   });
 }
 
-// PDF
+function normCod(v) { return String(v||'').trim(); }
+
+async function extraerTextoPagina(pdfDoc, numPag) {
+  const page = await pdfDoc.getPage(numPag);
+  const content = await page.getTextContent();
+  return content.items.map(i => i.str).join(' ');
+}
+
+function parsearDatosImpresos(texto) {
+  const mCod = texto.match(/C[ÓO]DIGO MODULAR[:\s]+(\d+)/i);
+  const mPlazo = texto.match(/PLAZO DE ENTREGA\s+([\d\/]+\s*-\s*[\d\/]+)/i);
+  const mActa = texto.match(/N[°º]\s*(\d+)\s*[-–]/i);
+  return {
+    codModular: mCod ? mCod[1].trim() : null,
+    plazoEntrega: mPlazo ? mPlazo[1].trim() : null,
+    numActa: mActa ? mActa[1] : null,
+    esCopiaCAE: /COPIA CAE/i.test(texto)
+  };
+}
+
+function parsearFecha(str) {
+  if (!str) return null;
+  const m = str.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})/);
+  return m ? new Date(+m[3], +m[2]-1, +m[1]) : null;
+}
+
+function fechaDentroRango(fechaStr, plazoStr) {
+  if (!fechaStr || !plazoStr) return false;
+  const partes = plazoStr.split('-');
+  if (partes.length < 2) return false;
+  const ini = parsearFecha(partes[0].trim()), fin = parsearFecha(partes[1].trim()), f = parsearFecha(fechaStr.trim());
+  return ini && fin && f && f >= ini && f <= fin;
+}
+
 async function paginaABase64(pdfDoc, numPag) {
   const page = await pdfDoc.getPage(numPag);
-  const scale = 2.0;
-  const vp = page.getViewport({ scale });
+  const vp = page.getViewport({ scale: 1.8 });
   const canvas = document.createElement('canvas');
-  canvas.width = vp.width;
-  canvas.height = vp.height;
-  const ctx = canvas.getContext('2d');
-  await page.render({ canvasContext: ctx, viewport: vp }).promise;
-  return canvas.toDataURL('image/jpeg', 0.85).split(',')[1];
+  canvas.width = vp.width; canvas.height = vp.height;
+  await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+  return canvas.toDataURL('image/jpeg', 0.82).split(',')[1];
+}
+
+async function leerManuscritos(base64img, codModular, plazoEntrega) {
+  const resp = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-api-key': getKey(), 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+    body: JSON.stringify({
+      model: 'claude-sonnet-4-20250514', max_tokens: 600,
+      system: 'Eres un lector experto de documentos manuscritos peruanos. Responde SOLO en JSON válido, sin texto adicional ni backticks.',
+      messages: [{ role: 'user', content: [
+        { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: base64img } },
+        { type: 'text', text: `Acta PAE con código modular ${codModular} y plazo ${plazoEntrega}.
+
+Lee SOLO los campos manuscritos (escritos a mano) en la parte inferior:
+- FECHA DE RECEPCIÓN: campo con línea para escribir la fecha
+- HORA: campo en blanco
+- DNI: número escrito a mano en columna DNI
+- NOMBRE(S) Y APELLIDOS: texto manuscrito
+- ¿Hay FIRMA visible en el espacio de firma? (true/false)
+- ¿Hay HUELLA DIGITAL visible? (true/false)
+
+Si un campo está vacío/ilegible usa null.
+
+Responde SOLO este JSON:
+{"fechaRecepcion":"DD/MM/AAAA o null","hora":"HH:MM o null","dniManuscrito":"numero o null","nombreManuscrito":"NOMBRE o null","tieneFirma":true,"tieneHuella":false}` }
+      ]}]
+    })
+  });
+  if (!resp.ok) { const e = await resp.json().catch(()=>({})); throw new Error(e.error?.message || `HTTP ${resp.status}`); }
+  const data = await resp.json();
+  const txt = data.content?.find(c=>c.type==='text')?.text || '{}';
+  try { return JSON.parse(txt.replace(/```json|```/g,'').trim()); }
+  catch { return { fechaRecepcion:null, hora:null, dniManuscrito:null, nombreManuscrito:null, tieneFirma:false, tieneHuella:false }; }
+}
+
+function validarContraCAE(codModular, dniManuscrito, nombreManuscrito, fechaRecepcion, plazoEntrega, tieneFirma) {
+  const obs = [], v = { fechaDentroRango:false, dniFirmanteEnCAE:false, nombreCoincide:false, firmanteActivo:false, tieneFirma:!!tieneFirma };
+  const codNorm = String(codModular||'').trim();
+  const registrosIE = listaCAE.filter(c => String(c.codModular).trim() === codNorm || String(c.codModular).trim().replace(/^0+/,'') === codNorm.replace(/^0+/,''));
+  const firmante = registrosIE.find(c => c.dni === String(dniManuscrito||'').trim());
+  if (firmante) {
+    v.dniFirmanteEnCAE = true;
+    v.firmanteActivo = firmante.estado === 'ACTIVO';
+    if (nombreManuscrito) {
+      const pw = nombreManuscrito.toUpperCase().split(/\s+/).filter(p=>p.length>2);
+      const pc = firmante.nombre.toUpperCase().split(/\s+/).filter(p=>p.length>2);
+      v.nombreCoincide = pw.filter(p=>pc.some(c=>c.includes(p)||p.includes(c))).length >= Math.min(2,pw.length);
+    }
+  }
+  v.fechaDentroRango = fechaDentroRango(fechaRecepcion, plazoEntrega);
+  if (!fechaRecepcion) obs.push('Fecha de recepción en blanco');
+  else if (!v.fechaDentroRango) obs.push(`Fecha "${fechaRecepcion}" fuera del plazo "${plazoEntrega}"`);
+  if (!dniManuscrito) obs.push('DNI en blanco');
+  else if (!v.dniFirmanteEnCAE) obs.push(`DNI ${dniManuscrito} no está en Lista CAE para IE ${codModular}`);
+  if (!nombreManuscrito) obs.push('Nombre en blanco');
+  else if (v.dniFirmanteEnCAE && !v.nombreCoincide) obs.push('Nombre no coincide con Lista CAE');
+  if (v.dniFirmanteEnCAE && !v.firmanteActivo) obs.push('Firmante no está ACTIVO en Lista CAE');
+  if (!tieneFirma) obs.push('No se detecta firma');
+  return { validaciones:v, observaciones:obs, resultado: obs.length===0?'CONFORME':'OBSERVADO' };
 }
 
 function parsearPaginas(str, total) {
-  if (!str || !str.trim()) return Array.from({ length: total }, (_, i) => i + 1);
-  const paginas = new Set();
-  str.split(',').forEach(parte => {
-    parte = parte.trim();
-    if (parte.includes('-')) {
-      const [a, b] = parte.split('-').map(Number);
-      for (let i = a; i <= Math.min(b, total); i++) paginas.add(i);
-    } else {
-      const n = parseInt(parte);
-      if (n >= 1 && n <= total) paginas.add(n);
-    }
-  });
-  return [...paginas].sort((a, b) => a - b);
+  if (!str||!str.trim()) return null;
+  const s = new Set();
+  str.split(',').forEach(p => { p=p.trim(); if(p.includes('-')){const[a,b]=p.split('-').map(Number);for(let i=a;i<=Math.min(b,total);i++)s.add(i);}else{const n=parseInt(p);if(n>=1&&n<=total)s.add(n);}});
+  return [...s].sort((a,b)=>a-b);
 }
 
-// IA
-async function analizarPagina(base64img) {
-  const apiKey = getKey();
-  if (!apiKey) throw new Error('No hay API key configurada');
-
-  const listaResumida = listaCAE.slice(0, 800).map(c =>
-    `${c.codModular}|${c.dni}|${c.nombre}|${c.estado}`
-  ).join('\n');
-
-  const resp = await fetch('https://api.anthropic.com/v1/messages', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'x-api-key': apiKey,
-      'anthropic-version': '2023-06-01',
-      'anthropic-dangerous-direct-browser-access': 'true'
-    },
-    body: JSON.stringify({
-      model: 'claude-sonnet-4-20250514',
-      max_tokens: 1000,
-      system: `Eres un asistente que analiza imágenes de actas del Programa de Alimentación Escolar (PAE) del Perú. Extrae datos y valida. Responde SOLO en JSON válido sin texto adicional ni backticks.`,
-      messages: [{
-        role: 'user',
-        content: [
-          { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: base64img } },
-          {
-            type: 'text', text: `Analiza esta acta PAE y extrae:
-1. CÓDIGO MODULAR impreso (busca "CÓDIGO MODULAR:")
-2. PLAZO DE ENTREGA impreso (busca "PLAZO DE ENTREGA:" — formato DD/MM/AAAA - DD/MM/AAAA)
-3. FECHA DE RECEPCIÓN manuscrita (campo vacío que alguien llenó a mano)
-4. HORA manuscrita
-5. DNI manuscrito del firmante
-6. NOMBRE manuscrito del firmante
-7. ¿Tiene FIRMA visible en el campo de firma? (true/false)
-8. ¿Tiene HUELLA DIGITAL visible? (true/false)
-
-Luego valida contra esta lista CAE (CodModular|DNI|Nombre|Estado):
-${listaResumida}
-
-Para validar la fecha: convierte las fechas a números y verifica si fechaRecepcion está entre inicio y fin del plazoEntrega.
-
-Responde SOLO este JSON:
-{
-  "codModular": "...",
-  "plazoEntrega": "DD/MM/AAAA - DD/MM/AAAA",
-  "fechaRecepcion": "DD/MM/AAAA o vacío",
-  "hora": "HH:MM o vacío",
-  "dniManuscrito": "...",
-  "nombreManuscrito": "...",
-  "tieneFirma": true,
-  "tieneHuella": false,
-  "validaciones": {
-    "fechaDentroRango": true,
-    "dniFirmanteEnCAE": true,
-    "nombreCoincide": true,
-    "firmanteActivo": true,
-    "tieneFirma": true
-  },
-  "observaciones": [],
-  "resultado": "CONFORME"
-}`
-          }
-        ]
-      }]
-    })
-  });
-
-  if (!resp.ok) {
-    const err = await resp.json();
-    throw new Error(err.error?.message || 'Error API');
-  }
-
-  const data = await resp.json();
-  const texto = data.content?.find(c => c.type === 'text')?.text || '{}';
-  try {
-    return JSON.parse(texto.replace(/```json|```/g, '').trim());
-  } catch (e) {
-    return { resultado: 'ERROR', observaciones: ['No se pudo interpretar respuesta IA'], codModular: '?', nombreManuscrito: '?', dniManuscrito: '?' };
-  }
-}
-
-// VALIDACIÓN PRINCIPAL
 async function iniciarValidacion() {
   const apiKey = getKey();
-  if (!apiKey) { alert('Ingresa tu API key de Anthropic primero'); return; }
-  if (!apiKey.startsWith('sk-ant-')) { alert('La API key no parece válida'); return; }
-
+  if (!apiKey||!apiKey.startsWith('sk-ant-')) { alert('Ingresa una API key válida'); return; }
   const pdfFile = document.getElementById('pdfInput').files[0];
   const xlsxFile = document.getElementById('xlsxInput').files[0];
   if (!pdfFile) { alert('Sube el PDF de actas'); return; }
-  if (!xlsxFile && listaCAE.length === 0) { alert('Sube el Excel de Lista CAE'); return; }
+  if (!xlsxFile&&listaCAE.length===0) { alert('Sube el Excel de Lista CAE'); return; }
 
   document.getElementById('btnValidar').disabled = true;
   document.getElementById('progressWrap').style.display = 'block';
@@ -724,129 +338,93 @@ async function iniciarValidacion() {
   resultadosGlobal = [];
 
   try {
-    if (listaCAE.length === 0 && xlsxFile) await cargarCAE(xlsxFile);
-
+    if (listaCAE.length===0) await cargarCAE(xlsxFile);
     setProgress(0, 'Cargando PDF...');
-    const pdfBuffer = await pdfFile.arrayBuffer();
-    const pdfDoc = await pdfjsLib.getDocument({ data: pdfBuffer }).promise;
-    const totalPags = pdfDoc.numPages;
+    const buf = await pdfFile.arrayBuffer();
+    const pdfDoc = await pdfjsLib.getDocument({ data:buf }).promise;
+    const total = pdfDoc.numPages;
 
-    const paginasStr = document.getElementById('pagesInput').value;
-    const paginas = parsearPaginas(paginasStr, totalPags);
+    let paginas = parsearPaginas(document.getElementById('pagesInput').value, total);
+    if (!paginas) {
+      setProgress(0, 'Detectando páginas COPIA CAE...');
+      paginas = [];
+      for (let p=1; p<=total; p++) {
+        const txt = await extraerTextoPagina(pdfDoc, p);
+        if (/COPIA CAE/i.test(txt)) paginas.push(p);
+      }
+      setProgress(5, `Detectadas ${paginas.length} páginas COPIA CAE de ${total} páginas totales`);
+    }
 
-    for (let idx = 0; idx < paginas.length; idx++) {
+    for (let idx=0; idx<paginas.length; idx++) {
       const numPag = paginas[idx];
-      const pct = Math.round((idx / paginas.length) * 100);
-      setProgress(pct, `Analizando página ${numPag} / ${totalPags} — (${idx + 1} de ${paginas.length})`);
-
+      setProgress(5 + Math.round((idx/paginas.length)*93), `Procesando acta ${idx+1} de ${paginas.length} (pág. ${numPag})...`);
       try {
+        const texto = await extraerTextoPagina(pdfDoc, numPag);
+        const di = parsearDatosImpresos(texto);
         const b64 = await paginaABase64(pdfDoc, numPag);
-        const analisis = await analizarPagina(b64);
-        analisis.pagina = numPag;
-        resultadosGlobal.push(analisis);
-      } catch (e) {
-        resultadosGlobal.push({ pagina: numPag, resultado: 'ERROR', observaciones: [e.message], codModular: '?', nombreManuscrito: '?', dniManuscrito: '?', plazoEntrega: '', fechaRecepcion: '', hora: '' });
+        const ms = await leerManuscritos(b64, di.codModular, di.plazoEntrega);
+        const val = validarContraCAE(di.codModular, ms.dniManuscrito, ms.nombreManuscrito, ms.fechaRecepcion, di.plazoEntrega, ms.tieneFirma);
+        resultadosGlobal.push({ pagina:numPag, numActa:di.numActa, codModular:di.codModular, plazoEntrega:di.plazoEntrega, fechaRecepcion:ms.fechaRecepcion, hora:ms.hora, dniManuscrito:ms.dniManuscrito, nombreManuscrito:ms.nombreManuscrito, tieneFirma:ms.tieneFirma, tieneHuella:ms.tieneHuella, ...val });
+      } catch(e) {
+        resultadosGlobal.push({ pagina:numPag, resultado:'ERROR', observaciones:[e.message], codModular:'?', nombreManuscrito:'?', dniManuscrito:'?', plazoEntrega:'', fechaRecepcion:'', hora:'' });
       }
     }
 
-    setProgress(100, `Completado — ${paginas.length} páginas procesadas`);
+    setProgress(100, `Completado — ${paginas.length} actas procesadas`);
     renderResultados();
-
-  } catch (e) {
-    alert('Error: ' + e.message);
-  } finally {
-    document.getElementById('btnValidar').disabled = false;
-  }
+  } catch(e) { alert('Error: '+e.message); }
+  finally { document.getElementById('btnValidar').disabled = false; }
 }
 
-function setProgress(pct, texto) {
-  document.getElementById('progressBar').style.width = pct + '%';
-  document.getElementById('progressText').textContent = texto;
-}
+function setProgress(pct, txt) { document.getElementById('progressBar').style.width=pct+'%'; document.getElementById('progressText').textContent=txt; }
 
-// RENDER
 function renderResultados() {
-  const conformes = resultadosGlobal.filter(r => r.resultado === 'CONFORME').length;
-  const observados = resultadosGlobal.filter(r => r.resultado === 'OBSERVADO').length;
-  const errores = resultadosGlobal.filter(r => r.resultado === 'ERROR').length;
-
-  document.getElementById('numConformes').textContent = conformes;
-  document.getElementById('numObservados').textContent = observados;
-  document.getElementById('numErrores').textContent = errores;
-  document.getElementById('resultadosSection').style.display = 'block';
-
+  const c=resultadosGlobal.filter(r=>r.resultado==='CONFORME').length;
+  const o=resultadosGlobal.filter(r=>r.resultado==='OBSERVADO').length;
+  const e=resultadosGlobal.filter(r=>r.resultado==='ERROR').length;
+  document.getElementById('numConformes').textContent=c;
+  document.getElementById('numObservados').textContent=o;
+  document.getElementById('numErrores').textContent=e;
+  document.getElementById('resultadosSection').style.display='block';
   renderLista('todos');
-  window.scrollTo({ top: document.getElementById('resultadosSection').offsetTop - 20, behavior: 'smooth' });
+  window.scrollTo({top:document.getElementById('resultadosSection').offsetTop-20,behavior:'smooth'});
 }
 
 function renderLista(filtro) {
-  const lista = filtro === 'todos' ? resultadosGlobal : resultadosGlobal.filter(r => r.resultado === filtro || (filtro === 'ERROR' && r.resultado === 'ERROR'));
+  const lista = filtro==='todos' ? resultadosGlobal : resultadosGlobal.filter(r=>r.resultado===filtro);
   const div = document.getElementById('listaResultados');
-
-  if (lista.length === 0) { div.innerHTML = '<p style="font-size:13px;color:var(--text2);text-align:center;padding:2rem;">No hay resultados en esta categoría</p>'; return; }
-
+  if (!lista.length) { div.innerHTML='<p style="font-size:13px;color:var(--text2);text-align:center;padding:2rem;">Sin resultados</p>'; return; }
   div.innerHTML = lista.map(r => {
-    const cls = r.resultado === 'CONFORME' ? 'conforme' : (r.resultado === 'ERROR' ? 'error-lectura' : 'observado');
-    const badgeCls = r.resultado === 'CONFORME' ? 'ok' : (r.resultado === 'ERROR' ? 'warn' : 'err');
-    const v = r.validaciones || {};
-
+    const cls = r.resultado==='CONFORME'?'conforme':r.resultado==='ERROR'?'error-lectura':'observado';
+    const bc = r.resultado==='CONFORME'?'ok':r.resultado==='ERROR'?'warn':'err';
+    const v = r.validaciones||{};
     const checks = [
-      { lbl: 'Fecha OK', val: v.fechaDentroRango },
-      { lbl: 'DNI en CAE', val: v.dniFirmanteEnCAE },
-      { lbl: 'Nombre coincide', val: v.nombreCoincide },
-      { lbl: 'Activo', val: v.firmanteActivo },
-      { lbl: 'Firma', val: v.tieneFirma },
+      {lbl:'Fecha OK',val:v.fechaDentroRango},{lbl:'DNI en CAE',val:v.dniFirmanteEnCAE},
+      {lbl:'Nombre OK',val:v.nombreCoincide},{lbl:'Activo',val:v.firmanteActivo},{lbl:'Firma',val:v.tieneFirma}
     ];
-
-    const checksHtml = checks.map(c =>
-      `<span class="check-item ${c.val ? 'pass' : 'fail'}">${c.val ? '✓' : '✗'} ${c.lbl}</span>`
-    ).join('');
-
-    const obsHtml = (r.observaciones || []).length > 0
-      ? `<ul class="obs-list">${r.observaciones.map(o => `<li>${o}</li>`).join('')}</ul>` : '';
-
-    return `
-<div class="acta-item ${cls}">
+    return `<div class="acta-item ${cls}">
   <div class="acta-header">
     <div>
-      <div class="acta-cod">Pág ${r.pagina} — Cód. Modular: ${r.codModular || '?'}</div>
-      <div class="acta-nombre">${r.nombreManuscrito || 'Sin nombre'} — DNI: ${r.dniManuscrito || '?'}</div>
+      <div class="acta-cod">Pág ${r.pagina}${r.numActa?' · Acta N° '+r.numActa:''} · Cód. Modular: ${r.codModular||'?'}</div>
+      <div class="acta-nombre">${r.nombreManuscrito||'Sin nombre'} — DNI: ${r.dniManuscrito||'?'}</div>
     </div>
-    <span class="badge ${badgeCls}">${r.resultado}</span>
+    <span class="badge ${bc}">${r.resultado}</span>
   </div>
-  <div class="checks">${checksHtml}</div>
-  ${obsHtml}
-  <div class="acta-meta">Recepción: ${r.fechaRecepcion || '?'} ${r.hora || ''} | Plazo: ${r.plazoEntrega || '?'}</div>
+  <div class="checks">${checks.map(c=>`<span class="check-item ${c.val?'pass':'fail'}">${c.val?'✓':'✗'} ${c.lbl}</span>`).join('')}</div>
+  ${(r.observaciones||[]).length?`<ul class="obs-list">${r.observaciones.map(o=>`<li>${o}</li>`).join('')}</ul>`:''}
+  <div class="acta-meta">Recepción: ${r.fechaRecepcion||'en blanco'} ${r.hora||''} | Plazo: ${r.plazoEntrega||'?'}</div>
 </div>`;
   }).join('');
 }
 
-function filtrar(valor, btn) {
-  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  renderLista(valor);
-}
+function filtrar(v,btn) { document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); renderLista(v); }
 
 function exportarCSV() {
   if (!resultadosGlobal.length) return;
-  const headers = ['Pagina', 'CodModular', 'Nombre', 'DNI', 'FechaRecepcion', 'Hora', 'PlazoEntrega', 'TieneFirma', 'TieneHuella', 'FechaOK', 'DNIenCAE', 'NombreCoincide', 'Activo', 'Resultado', 'Observaciones'];
-  const rows = resultadosGlobal.map(r => {
-    const v = r.validaciones || {};
-    return [
-      r.pagina, r.codModular, r.nombreManuscrito, r.dniManuscrito,
-      r.fechaRecepcion, r.hora, r.plazoEntrega,
-      r.tieneFirma ? 'SI' : 'NO', r.tieneHuella ? 'SI' : 'NO',
-      v.fechaDentroRango ? 'SI' : 'NO', v.dniFirmanteEnCAE ? 'SI' : 'NO',
-      v.nombreCoincide ? 'SI' : 'NO', v.firmanteActivo ? 'SI' : 'NO',
-      r.resultado, (r.observaciones || []).join('; ')
-    ];
-  });
-  const csv = [headers, ...rows].map(r => r.map(v => `"${(v || '').toString().replace(/"/g, '""')}"`).join(',')).join('\n');
-  const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url; a.download = 'validacion_actas_pae.csv'; a.click();
-  URL.revokeObjectURL(url);
+  const H=['Pagina','NumActa','CodModular','Nombre','DNI','FechaRecepcion','Hora','PlazoEntrega','TieneFirma','TieneHuella','FechaOK','DNIenCAE','NombreOK','Activo','Resultado','Observaciones'];
+  const R=resultadosGlobal.map(r=>{const v=r.validaciones||{};return[r.pagina,r.numActa,r.codModular,r.nombreManuscrito,r.dniManuscrito,r.fechaRecepcion,r.hora,r.plazoEntrega,r.tieneFirma?'SI':'NO',r.tieneHuella?'SI':'NO',v.fechaDentroRango?'SI':'NO',v.dniFirmanteEnCAE?'SI':'NO',v.nombreCoincide?'SI':'NO',v.firmanteActivo?'SI':'NO',r.resultado,(r.observaciones||[]).join('; ')];});
+  const csv=[H,...R].map(r=>r.map(v=>`"${(v||'').toString().replace(/"/g,'""')}"`).join(',')).join('\n');
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'})); a.download='validacion_actas_pae.csv'; a.click();
 }
 </script>
 </body>
