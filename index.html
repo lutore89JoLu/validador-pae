@@ -258,29 +258,56 @@ async function paginaABase64(pdfDoc, numPag) {
   return canvas.toDataURL('image/jpeg', 0.82).split(',')[1];
 }
 
-async function leerManuscritos(base64img, codModular, plazoEntrega) {
-  const resp = await fetch('https://api.anthropic.com/v1/messages', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'x-api-key': getKey(), 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
-    body: JSON.stringify({
-      model: 'claude-sonnet-4-20250514', max_tokens: 600,
-      system: 'Eres un lector experto de documentos manuscritos peruanos. Responde SOLO en JSON válido, sin texto adicional ni backticks.',
-      messages: [{ role: 'user', content: [
-        { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: base64img } },
-        { type: 'text', text: `Acta PAE con código modular ${codModular} y plazo ${plazoEntrega}.
+// Detecta si la página tiene texto extraíble o es solo imagen escaneada
+function esEscaneada(texto) {
+  return !texto || texto.trim().length < 50;
+}
+
+// Analiza con IA — si es escaneada extrae TODO, si es digital extrae solo manuscritos
+async function analizarConIA(base64img, esEscaneado, datosImpresos) {
+  const prompt = esEscaneado
+    ? `Este es un ACTA PAE escaneada (imagen de fotocopiadora). Lee TODOS los campos visibles:
+
+DATOS IMPRESOS (tipografía impresa):
+- CÓDIGO MODULAR (busca "CÓDIGO MODULAR:" seguido de número)
+- PLAZO DE ENTREGA (busca "PLAZO DE ENTREGA" seguido de fechas en formato DD/MM/AAAA - DD/MM/AAAA)
+
+DATOS MANUSCRITOS (escritos a mano):
+- FECHA DE RECEPCIÓN (campo con fecha escrita a mano, cerca de "FECHA DE RECEPCIÓN:")
+- HORA (número escrito a mano cerca de "HORA:")
+- DNI (número manuscrito en columna DNI, parte inferior)
+- NOMBRE(S) Y APELLIDOS (texto manuscrito en la parte inferior, campo de nombre)
+- ¿Hay FIRMA visible? (true/false)
+- ¿Hay HUELLA DIGITAL visible? (true/false)
+
+Si un campo está vacío o ilegible usa null.
+
+Responde SOLO este JSON:
+{"codModular":"numero o null","plazoEntrega":"DD/MM/AAAA - DD/MM/AAAA o null","fechaRecepcion":"DD/MM/AAAA o null","hora":"HH:MM o null","dniManuscrito":"numero o null","nombreManuscrito":"NOMBRE APELLIDO o null","tieneFirma":true,"tieneHuella":false}`
+    : `Acta PAE con código modular ${datosImpresos.codModular} y plazo ${datosImpresos.plazoEntrega}.
 
 Lee SOLO los campos manuscritos (escritos a mano) en la parte inferior:
-- FECHA DE RECEPCIÓN: campo con línea para escribir la fecha
-- HORA: campo en blanco
+- FECHA DE RECEPCIÓN: fecha escrita a mano
+- HORA: hora escrita a mano
 - DNI: número escrito a mano en columna DNI
 - NOMBRE(S) Y APELLIDOS: texto manuscrito
-- ¿Hay FIRMA visible en el espacio de firma? (true/false)
+- ¿Hay FIRMA visible? (true/false)
 - ¿Hay HUELLA DIGITAL visible? (true/false)
 
 Si un campo está vacío/ilegible usa null.
 
 Responde SOLO este JSON:
-{"fechaRecepcion":"DD/MM/AAAA o null","hora":"HH:MM o null","dniManuscrito":"numero o null","nombreManuscrito":"NOMBRE o null","tieneFirma":true,"tieneHuella":false}` }
+{"codModular":null,"plazoEntrega":null,"fechaRecepcion":"DD/MM/AAAA o null","hora":"HH:MM o null","dniManuscrito":"numero o null","nombreManuscrito":"NOMBRE o null","tieneFirma":true,"tieneHuella":false}`;
+
+  const resp = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-api-key': getKey(), 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+    body: JSON.stringify({
+      model: 'claude-sonnet-4-20250514', max_tokens: 700,
+      system: 'Eres un lector experto de documentos del Programa de Alimentación Escolar del Perú. Responde SOLO en JSON válido, sin texto adicional ni backticks.',
+      messages: [{ role: 'user', content: [
+        { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: base64img } },
+        { type: 'text', text: prompt }
       ]}]
     })
   });
@@ -288,7 +315,7 @@ Responde SOLO este JSON:
   const data = await resp.json();
   const txt = data.content?.find(c=>c.type==='text')?.text || '{}';
   try { return JSON.parse(txt.replace(/```json|```/g,'').trim()); }
-  catch { return { fechaRecepcion:null, hora:null, dniManuscrito:null, nombreManuscrito:null, tieneFirma:false, tieneHuella:false }; }
+  catch { return { codModular:null, plazoEntrega:null, fechaRecepcion:null, hora:null, dniManuscrito:null, nombreManuscrito:null, tieneFirma:false, tieneHuella:false }; }
 }
 
 function validarContraCAE(codModular, dniManuscrito, nombreManuscrito, fechaRecepcion, plazoEntrega, tieneFirma) {
@@ -346,13 +373,20 @@ async function iniciarValidacion() {
 
     let paginas = parsearPaginas(document.getElementById('pagesInput').value, total);
     if (!paginas) {
-      setProgress(0, 'Detectando páginas COPIA CAE...');
+      setProgress(0, 'Detectando páginas a procesar...');
       paginas = [];
       for (let p=1; p<=total; p++) {
         const txt = await extraerTextoPagina(pdfDoc, p);
-        if (/COPIA CAE/i.test(txt)) paginas.push(p);
+        // Si es PDF escaneado (sin texto), procesar todas las páginas
+        // Si es PDF digital, procesar solo COPIA CAE (no COPIA CONTRATISTA)
+        if (esEscaneada(txt)) {
+          paginas.push(p); // escaneado: procesar todas
+        } else if (/COPIA CAE/i.test(txt)) {
+          paginas.push(p); // digital: solo COPIA CAE
+        }
       }
-      setProgress(5, `Detectadas ${paginas.length} páginas COPIA CAE de ${total} páginas totales`);
+      const tipo = paginas.length === total ? 'escaneado' : 'digital';
+      setProgress(5, `PDF ${tipo} — ${paginas.length} páginas a procesar de ${total} totales`);
     }
 
     for (let idx=0; idx<paginas.length; idx++) {
@@ -360,11 +394,31 @@ async function iniciarValidacion() {
       setProgress(5 + Math.round((idx/paginas.length)*93), `Procesando acta ${idx+1} de ${paginas.length} (pág. ${numPag})...`);
       try {
         const texto = await extraerTextoPagina(pdfDoc, numPag);
-        const di = parsearDatosImpresos(texto);
+        const escaneada = esEscaneada(texto);
         const b64 = await paginaABase64(pdfDoc, numPag);
-        const ms = await leerManuscritos(b64, di.codModular, di.plazoEntrega);
-        const val = validarContraCAE(di.codModular, ms.dniManuscrito, ms.nombreManuscrito, ms.fechaRecepcion, di.plazoEntrega, ms.tieneFirma);
-        resultadosGlobal.push({ pagina:numPag, numActa:di.numActa, codModular:di.codModular, plazoEntrega:di.plazoEntrega, fechaRecepcion:ms.fechaRecepcion, hora:ms.hora, dniManuscrito:ms.dniManuscrito, nombreManuscrito:ms.nombreManuscrito, tieneFirma:ms.tieneFirma, tieneHuella:ms.tieneHuella, ...val });
+
+        // Datos impresos: por texto si es digital, por IA si es escaneado
+        let di = escaneada ? { codModular:null, plazoEntrega:null, numActa:null } : parsearDatosImpresos(texto);
+
+        // IA: lee manuscritos (y datos impresos si es escaneado)
+        const ia = await analizarConIA(b64, escaneada, di);
+
+        // Si es escaneado, tomar datos impresos de la IA
+        if (escaneada) {
+          di.codModular = ia.codModular || di.codModular;
+          di.plazoEntrega = ia.plazoEntrega || di.plazoEntrega;
+        }
+
+        const val = validarContraCAE(di.codModular, ia.dniManuscrito, ia.nombreManuscrito, ia.fechaRecepcion, di.plazoEntrega, ia.tieneFirma);
+        resultadosGlobal.push({
+          pagina:numPag, numActa:di.numActa,
+          codModular:di.codModular, plazoEntrega:di.plazoEntrega,
+          fechaRecepcion:ia.fechaRecepcion, hora:ia.hora,
+          dniManuscrito:ia.dniManuscrito, nombreManuscrito:ia.nombreManuscrito,
+          tieneFirma:ia.tieneFirma, tieneHuella:ia.tieneHuella,
+          tipoPDF: escaneada ? 'escaneado' : 'digital',
+          ...val
+        });
       } catch(e) {
         resultadosGlobal.push({ pagina:numPag, resultado:'ERROR', observaciones:[e.message], codModular:'?', nombreManuscrito:'?', dniManuscrito:'?', plazoEntrega:'', fechaRecepcion:'', hora:'' });
       }
@@ -405,7 +459,7 @@ function renderLista(filtro) {
     return `<div class="acta-item ${cls}">
   <div class="acta-header">
     <div>
-      <div class="acta-cod">Pág ${r.pagina}${r.numActa?' · Acta N° '+r.numActa:''} · Cód. Modular: ${r.codModular||'?'}</div>
+      <div class="acta-cod">Pág ${r.pagina}${r.numActa?' · Acta N° '+r.numActa:''} · Cód. Modular: ${r.codModular||'?'} <span style="font-size:10px;opacity:0.6;">[${r.tipoPDF||'?'}]</span></div>
       <div class="acta-nombre">${r.nombreManuscrito||'Sin nombre'} — DNI: ${r.dniManuscrito||'?'}</div>
     </div>
     <span class="badge ${bc}">${r.resultado}</span>
